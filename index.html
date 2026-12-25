@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103f33">
+<meta name="description" content="سجّل حفظك ومراجعتك لسور القرآن، وتابع تقدّمك في السور والأجزاء.">
+<title>رفيق الحافظ | رحلتك مع القرآن</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23103f33'/%3E%3Cpath d='M32 49V24M32 24C23 18 15 20 12 21V44C19 42 25 44 32 49C39 44 45 42 52 44V21C49 20 41 18 32 24Z' fill='none' stroke='%23e7c784' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ground:#f4f1e9;--paper:#fffefa;--ink:#18392e;--muted:#526459;--line:#e7e3d7;--green:#145440;--deep:#103f33;--gold:#efd292;--font:'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;--serif:'Noto Naskh Arabic','Geeza Pro','Traditional Arabic',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.65 var(--font)}button,input,summary{font:inherit}button,summary{cursor:pointer}a{color:var(--green);text-underline-offset:3px}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #a46f26;outline-offset:3px}[hidden]{display:none!important}svg{display:block}
+.wrap{width:min(100% - 28px,780px);margin:auto}.mast{padding:14px 1px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:9px;font-weight:800}.brand-icon{width:33px;height:33px;border-radius:10px;background:var(--deep);color:var(--gold);padding:6px}.badge{border:1px solid #dcd7c9;border-radius:30px;padding:3px 9px;color:#50645a;font-size:11px;font-weight:700}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:192px;padding:22px 19px 19px;background:linear-gradient(120deg,#0a362c,#145243);color:#fafff7;border-radius:22px;box-shadow:0 10px 25px #15352b1c}.ornament{position:absolute;width:237px;height:237px;inset-inline-end:-85px;top:-76px;z-index:-1;color:var(--gold);opacity:.27;pointer-events:none}.hero:after{content:'';position:absolute;pointer-events:none;inset:6px;border:1px solid #f9d48628;border-radius:17px;z-index:-1}.eyebrow{font-weight:750;color:var(--gold);font-size:12px;margin:0 0 3px;display:flex;align-items:center;gap:7px}.eyebrow svg{width:10px;height:10px}.hero h1{font:700 clamp(34px,8vw,50px)/1.27 var(--serif);margin:0}.tagline{margin:7px 0 0;color:#e0eee5;font-size:13px}.credit{color:#f4dba6;font-size:11px;margin:14px 0 0}
+.overview{margin:15px 0 16px;padding:14px 15px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 15px #15352b09}.overview-top{display:flex;gap:13px;align-items:center;justify-content:space-between}.overview h2,.intro h2{font-size:18px;line-height:1.6;margin:0}.overview p,.intro p{font-size:12px;color:var(--muted);margin:1px 0 0}.percent{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--green);line-height:1.2}.track{height:7px;border-radius:10px;background:#e9e9df;overflow:hidden}.overview .track{margin:12px 0 10px}.meter{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(270deg,#287658,#145440);transition:width .25s ease}.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0;text-align:center}.tally div{background:#f1f4ec;border-radius:9px;padding:4px 3px 5px}.tally div:nth-child(2){background:#f8f0de}.tally div:nth-child(3){background:#f2f0eb}.tally dd,.tally dt{margin:0}.tally dt{font-size:11px;color:var(--muted);font-weight:650}.tally dd{font-size:17px;line-height:1.4;font-weight:800;font-variant-numeric:tabular-nums}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:13px;background:#e9e6dc;padding:4px}.switch button{border:0;border-radius:10px;background:transparent;color:#40584c;min-height:43px;font-size:13px;font-weight:750}.switch button[aria-pressed=true]{color:#fffdf7;background:var(--deep);box-shadow:0 2px 5px #103f332a}
+.intro{margin:15px 0 9px}.storage-note{color:#743d12!important}.search{display:flex;align-items:center;gap:9px;border-radius:13px;background:var(--paper);border:1px solid var(--line);padding:0 12px;margin:0 0 7px}.search svg{width:17px;height:17px;color:#42695a;flex:none}.search input{width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font-size:16px}.search input::placeholder{color:#66766c;font-size:13px}.search:focus-within{outline:2px solid #a46f26;outline-offset:1px}.search input:focus-visible{outline:none}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.filters button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);border-radius:30px;background:var(--paper);color:#4a5e54;padding:5px 7px;font-size:11px;font-weight:750}.filters button[aria-pressed=true]{background:#dfebe1;color:#164a37;border-color:#b9cebf}.list,.parts{display:grid;gap:7px;margin:0;padding:0;list-style:none}.row,.part{background:var(--paper);border:1px solid var(--line);border-radius:14px}.surah{display:flex;gap:9px;align-items:center;width:100%;text-align:start;min-height:64px;padding:8px 9px;border:0;border-radius:13px;background:none;color:inherit}.surah:active{background:#f6f4eb}.number{display:grid;place-items:center;min-width:35px;min-height:35px;background:#f3eee1;color:#625333;border-radius:10px;font-weight:800;font-size:12px}.surah-body{flex:1;min-width:0}.surah-name{display:block;font-weight:800;font-size:16px;line-height:1.42}.sub{display:block;font-size:11px;color:var(--muted);line-height:1.6}.chip{border-radius:30px;background:#efeee8;color:#48534c;white-space:nowrap;padding:5px 7px;font-size:11px;font-weight:750}.row[data-state='1'] .chip{background:#f8eccd;color:#69501d}.row[data-state='2'] .chip{background:#dbeee1;color:#16513b}.empty{margin:9px 0;padding:16px;text-align:center;background:var(--paper);border-radius:14px;color:var(--muted)}
+.part summary{list-style:none;display:block;padding:10px 12px;min-height:66px}.part summary::-webkit-details-marker{display:none}.part summary:focus-visible{border-radius:13px}.part-line{display:flex;align-items:center;gap:8px;margin-bottom:5px}.part-title{flex:1;font-weight:800}.part-percent{font-weight:800;color:var(--green)}.chev{width:14px;height:14px;color:#647368;transition:transform .2s ease}.part[open] .chev{transform:rotate(180deg)}.part .track{margin:5px 0 2px;height:5px}.ranges{display:grid;gap:5px;padding:9px 12px 12px;margin:0;border-top:1px solid var(--line);list-style:none;font-size:12px;color:var(--muted)}.ranges li{display:flex;justify-content:space-between;gap:6px}.ranges b{color:var(--ink)}
+footer{border-top:1px solid #ddd7c9;color:var(--muted);font-size:12px;text-align:center;padding:14px 0 20px;margin-top:23px}footer p{margin:3px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:560px){.wrap{width:min(100% - 44px,780px)}.hero{padding:28px 28px 24px;min-height:205px}.ornament{inset-inline-end:-28px;top:-45px;width:270px;height:270px}.overview{padding:16px 19px}.list,.parts{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.tally{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><div class="brand"><svg class="brand-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 26V10M16 10C11 6 5 7 3 8V23c5-1 9 0 13 3 4-3 8-4 13-3V8c-2-1-8-2-13 2z"/><path d="M7 12c2 0 4 0 6 1m-6 3c2 0 4 0 6 1m12-5c-2 0-4 0-6 1m6 3c-2 0-4 0-6 1"/></svg><span>رفيق الحافظ</span></div><span class="badge">مصحف المدينة · رواية حفص</span></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<svg class="ornament" viewBox="0 0 240 240" fill="none" stroke="currentColor" aria-hidden="true"><defs><path id="petal" d="M120 120 103 65 120 25 137 65z M120 25v-18m0 18L89 56l14 9m17-40 31 31-14 9"/></defs><circle cx="120" cy="120" r="112"/><circle cx="120" cy="120" r="103" stroke-dasharray="2 5"/><path d="M120 8 199 41 232 120 199 199 120 232 41 199 8 120 41 41z M120 25l67 28 28 67-28 67-67 28-67-28-28-67 28-67z"/><use href="#petal"/><use href="#petal" transform="rotate(45 120 120)"/><use href="#petal" transform="rotate(90 120 120)"/><use href="#petal" transform="rotate(135 120 120)"/><use href="#petal" transform="rotate(180 120 120)"/><use href="#petal" transform="rotate(225 120 120)"/><use href="#petal" transform="rotate(270 120 120)"/><use href="#petal" transform="rotate(315 120 120)"/><circle cx="120" cy="120" r="20"/></svg>
+<p class="eyebrow"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 7.7 4.3 12 6 7.7 7.7 6 12 4.3 7.7 0 6 4.3 4.3Z"/></svg> رحلتك مع القرآن</p>
+<h1 id="title">رفيق الحافظ</h1>
+<p class="tagline">سجّل حفظك ومراجعتك، سورة بسورة.</p>
+<p class="credit">تصميم وإعداد: أحمد محمد طه</p>
+</section>
+<section class="overview" aria-labelledby="overview-title">
+<div class="overview-top"><div><h2 id="overview-title">تقدّم الحفظ</h2><p id="overall-detail"></p></div><output class="percent" id="overall-percent" aria-label="نسبة السور المحفوظة"></output></div>
+<div class="track" id="overall-bar" role="progressbar" aria-label="السور المحفوظة" aria-valuemin="0" aria-valuemax="114"><span class="meter"></span></div>
+<dl class="tally"><div><dt>حفظت</dt><dd id="saved-count"></dd></div><div><dt>قيد المراجعة</dt><dd id="review-count"></dd></div><div><dt>لم أحفظ</dt><dd id="new-count"></dd></div></dl>
+</section>
+<nav class="switch" aria-label="عرض التقدّم"><button id="show-surahs" aria-controls="surah-panel" aria-pressed="true">السور · ١١٤</button><button id="show-parts" aria-controls="part-panel" aria-pressed="false">الأجزاء · ٣٠</button></nav>
+<section id="surah-panel" aria-labelledby="surah-heading">
+<div class="intro"><h2 id="surah-heading">سور المصحف</h2><p id="tap-note">اضغط على السورة لتغيير حالتها.</p><p id="storage-note" class="storage-note" role="status" hidden>تعذّر حفظ التقدّم على هذا المتصفح. قد تضيع العلامات عند إغلاق الصفحة.</p></div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="sr">ابحث عن سورة</span><input id="query" type="search" placeholder="ابحث عن سورة" spellcheck="false"></label>
+<div class="filters" role="group" aria-label="فلترة السور"><button data-filter="all" aria-pressed="true">الكل</button><button data-filter="2" aria-pressed="false">المحفوظ</button><button data-filter="1" aria-pressed="false">قيد المراجعة</button></div>
+<ul class="list" id="surah-list"></ul><p class="empty" id="empty" hidden></p>
+</section>
+<section id="part-panel" aria-labelledby="part-heading" hidden>
+<div class="intro"><h2 id="part-heading">التقدّم في الأجزاء</h2><p>تُحسب النسبة من آيات الجزء التي تقع في سور علّمتها «حفظت». افتح أي جزء لرؤية نطاق الآيات.</p></div>
+<div class="parts" id="parts"></div>
+</section>
+<noscript>فعّل جافاسكريبت لعرض السور وحفظ تقدّمك.</noscript>
+</main>
+<footer><p>تقدّمك محفوظ في هذا المتصفح فقط، من غير حساب.</p><p>بيانات المصحف: <a href="https://tanzil.net/docs/quran_metadata">مشروع تنزيل</a> و<a href="https://quran.com/">Quran.com</a></p></footer>
+</div>
+<script>
+'use strict';
+const surahs=[[1,"الفاتحة",7],[2,"البقرة",286],[3,"آل عمران",200],[4,"النساء",176],[5,"المائدة",120],[6,"الأنعام",165],[7,"الأعراف",206],[8,"الأنفال",75],[9,"التوبة",129],[10,"يونس",109],[11,"هود",123],[12,"يوسف",111],[13,"الرعد",43],[14,"ابراهيم",52],[15,"الحجر",99],[16,"النحل",128],[17,"الإسراء",111],[18,"الكهف",110],[19,"مريم",98],[20,"طه",135],[21,"الأنبياء",112],[22,"الحج",78],[23,"المؤمنون",118],[24,"النور",64],[25,"الفرقان",77],[26,"الشعراء",227],[27,"النمل",93],[28,"القصص",88],[29,"العنكبوت",69],[30,"الروم",60],[31,"لقمان",34],[32,"السجدة",30],[33,"الأحزاب",73],[34,"سبإ",54],[35,"فاطر",45],[36,"يس",83],[37,"الصافات",182],[38,"ص",88],[39,"الزمر",75],[40,"غافر",85],[41,"فصلت",54],[42,"الشورى",53],[43,"الزخرف",89],[44,"الدخان",59],[45,"الجاثية",37],[46,"الأحقاف",35],[47,"محمد",38],[48,"الفتح",29],[49,"الحجرات",18],[50,"ق",45],[51,"الذاريات",60],[52,"الطور",49],[53,"النجم",62],[54,"القمر",55],[55,"الرحمن",78],[56,"الواقعة",96],[57,"الحديد",29],[58,"المجادلة",22],[59,"الحشر",24],[60,"الممتحنة",13],[61,"الصف",14],[62,"الجمعة",11],[63,"المنافقون",11],[64,"التغابن",18],[65,"الطلاق",12],[66,"التحريم",12],[67,"الملك",30],[68,"القلم",52],[69,"الحاقة",52],[70,"المعارج",44],[71,"نوح",28],[72,"الجن",28],[73,"المزمل",20],[74,"المدثر",56],[75,"القيامة",40],[76,"الانسان",31],[77,"المرسلات",50],[78,"النبإ",40],[79,"النازعات",46],[80,"عبس",42],[81,"التكوير",29],[82,"الإنفطار",19],[83,"المطففين",36],[84,"الإنشقاق",25],[85,"البروج",22],[86,"الطارق",17],[87,"الأعلى",19],[88,"الغاشية",26],[89,"الفجر",30],[90,"البلد",20],[91,"الشمس",15],[92,"الليل",21],[93,"الضحى",11],[94,"الشرح",8],[95,"التين",8],[96,"العلق",19],[97,"القدر",5],[98,"البينة",8],[99,"الزلزلة",8],[100,"العاديات",11],[101,"القارعة",11],[102,"التكاثر",8],[103,"العصر",3],[104,"الهمزة",9],[105,"الفيل",5],[106,"قريش",4],[107,"الماعون",7],[108,"الكوثر",3],[109,"الكافرون",6],[110,"النصر",3],[111,"المسد",5],[112,"الإخلاص",4],[113,"الفلق",5],[114,"الناس",6]];
+const parts=[[[1,1,7],[2,1,141]],[[2,142,252]],[[2,253,286],[3,1,92]],[[3,93,200],[4,1,23]],[[4,24,147]],[[4,148,176],[5,1,81]],[[5,82,120],[6,1,110]],[[6,111,165],[7,1,87]],[[7,88,206],[8,1,40]],[[8,41,75],[9,1,92]],[[9,93,129],[10,1,109],[11,1,5]],[[11,6,123],[12,1,52]],[[12,53,111],[13,1,43],[14,1,52]],[[15,1,99],[16,1,128]],[[17,1,111],[18,1,74]],[[18,75,110],[19,1,98],[20,1,135]],[[21,1,112],[22,1,78]],[[23,1,118],[24,1,64],[25,1,20]],[[25,21,77],[26,1,227],[27,1,55]],[[27,56,93],[28,1,88],[29,1,45]],[[29,46,69],[30,1,60],[31,1,34],[32,1,30],[33,1,30]],[[33,31,73],[34,1,54],[35,1,45],[36,1,27]],[[36,28,83],[37,1,182],[38,1,88],[39,1,31]],[[39,32,75],[40,1,85],[41,1,46]],[[41,47,54],[42,1,53],[43,1,89],[44,1,59],[45,1,37]],[[46,1,35],[47,1,38],[48,1,29],[49,1,18],[50,1,45],[51,1,30]],[[51,31,60],[52,1,49],[53,1,62],[54,1,55],[55,1,78],[56,1,96],[57,1,29]],[[58,1,22],[59,1,24],[60,1,13],[61,1,14],[62,1,11],[63,1,11],[64,1,18],[65,1,12],[66,1,12]],[[67,1,30],[68,1,52],[69,1,52],[70,1,44],[71,1,28],[72,1,28],[73,1,20],[74,1,56],[75,1,40],[76,1,31],[77,1,50]],[[78,1,40],[79,1,46],[80,1,42],[81,1,29],[82,1,19],[83,1,36],[84,1,25],[85,1,22],[86,1,17],[87,1,19],[88,1,26],[89,1,30],[90,1,20],[91,1,15],[92,1,21],[93,1,11],[94,1,8],[95,1,8],[96,1,19],[97,1,5],[98,1,8],[99,1,8],[100,1,11],[101,1,11],[102,1,8],[103,1,3],[104,1,9],[105,1,5],[106,1,4],[107,1,7],[108,1,3],[109,1,6],[110,1,3],[111,1,5],[112,1,4],[113,1,5],[114,1,6]]];
+const key='rafiq-alhafiz.progress.v1', labels=['لم أحفظ','قيد المراجعة','حفظت'];
+const byId=id=>document.getElementById(id), ar=new Intl.NumberFormat('ar-EG',{useGrouping:false}), pc=new Intl.NumberFormat('ar-EG',{style:'percent',maximumFractionDigits:1});
+const N=n=>ar.format(n), P=(a,b)=>pc.format(a/b), name=id=>surahs[id-1][1];
+const states=new Uint8Array(surahs.length+1), saveNote=()=>{byId('storage-note').hidden=false;};
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object'){for(const [id] of surahs){if(saved[id]===1||saved[id]===2)states[id]=saved[id];}}}catch{saveNote();}
+const nodes=new Map(), partsUi=[];let filter='all';
+const normalize=text=>text.normalize('NFKC').replace(/[\u0610-\u061a\u064b-\u065f\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).trim();
+const make=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
+const juzBySurah=surahs.map(()=>[]);parts.forEach((ranges,i)=>ranges.forEach(([id])=>juzBySurah[id-1].push(i+1)));
+function surahMeta(id,count){const chunks=juzBySurah[id-1];const first=chunks[0], last=chunks.at(-1);return N(count)+' آية · '+(last===first?'الجزء '+N(first):'الأجزاء '+N(first)+'–'+N(last));}
+function setRow(id){const {row,button,chip}=nodes.get(id);row.dataset.state=states[id];chip.textContent=labels[states[id]];button.setAttribute('aria-label',`سورة ${name(id)}، ${labels[states[id]]}. اضغط للتغيير`);}
+function persist(){try{const data={};for(const [id] of surahs){if(states[id])data[id]=states[id];}localStorage.setItem(key,JSON.stringify(data));}catch{saveNote();}}
+for(const [id,title,count] of surahs){
+ const row=make('li','row'), button=make('button','surah'), number=make('span','number',N(id)), body=make('span','surah-body'), meta=make('span','sub',surahMeta(id,count)), chip=make('span','chip');
+ row.dataset.id=id;button.type='button';meta.id='surah-meta-'+id;button.setAttribute('aria-describedby',meta.id);body.append(make('span','surah-name',title),meta);button.append(number,body,chip);row.append(button);byId('surah-list').append(row);
+ nodes.set(id,{row,button,chip,queryName:normalize(title)});setRow(id);
+ button.addEventListener('click',()=>{states[id]=(states[id]+1)%3;persist();setRow(id);update();applyFilter(id);});
+}
+function applyFilter(changedId){
+ const q=normalize(byId('query').value).replace(/^سوره\s+/,'');let shown=0;
+ for(const [id,{row,queryName}] of nodes){const matched=(!q||queryName.includes(q)||String(id)===q)&&(filter==='all'||String(states[id])===filter);if(matched)shown++;row.hidden=!matched;}
+ const empty=byId('empty');empty.hidden=shown>0;empty.textContent=q?'لا توجد نتائج لهذا البحث.':filter==='2'?'لسه ما علّمتش أي سورة «حفظت».':'لسه ما علّمتش أي سورة «قيد المراجعة».';
+ if(changedId&&nodes.get(changedId).row.hidden){const next=[...nodes].find(([id,x])=>id>changedId&&!x.row.hidden)||[...nodes].reverse().find(([,x])=>!x.row.hidden);if(next)next[1].button.focus({preventScroll:true});else document.querySelector('.filters [aria-pressed="true"]').focus({preventScroll:true});}
+}
+byId('query').addEventListener('input',()=>applyFilter());
+for(const button of document.querySelectorAll('.filters button'))button.addEventListener('click',()=>{filter=button.dataset.filter;for(const b of document.querySelectorAll('.filters button'))b.setAttribute('aria-pressed',String(b===button));applyFilter();});
+for(const [i,ranges] of parts.entries()){
+ const container=make('details','part'), summary=make('summary'), line=make('span','part-line'), title=`الجزء ${N(i+1)}`, partPercent=make('span','part-percent'), detail=make('span','sub'), bar=make('span','track'), fill=make('span','meter'), refs=make('ul','ranges');
+ line.append(make('span','part-title',title),partPercent);line.insertAdjacentHTML('beforeend','<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>');bar.append(fill);bar.setAttribute('aria-hidden','true');summary.append(line,detail,bar);
+ for(const [id,start,end] of ranges){const li=make('li');li.append(make('b',null,name(id)),make('span',null,start===end?'آية '+N(start):'آيات '+N(start)+'–'+N(end)));refs.append(li);}
+ container.append(summary,refs);byId('parts').append(container);partsUi.push({partPercent,detail,fill,total:ranges.reduce((sum,[,a,b])=>sum+b-a+1,0)});
+}
+function update(){
+ const totals=[0,0,0];for(const [id] of surahs)totals[states[id]]++;
+ byId('saved-count').textContent=N(totals[2]);byId('review-count').textContent=N(totals[1]);byId('new-count').textContent=N(totals[0]);
+ byId('overall-percent').textContent=P(totals[2],surahs.length);byId('overall-detail').textContent=N(totals[2])+' من '+N(surahs.length)+' سورة';
+ const top=byId('overall-bar');top.setAttribute('aria-valuenow',totals[2]);top.setAttribute('aria-valuetext',byId('overall-detail').textContent);top.firstElementChild.style.width=(totals[2]/surahs.length*100)+'%';
+ for(const [i,{partPercent,detail,fill,total}] of partsUi.entries()){
+  const done=parts[i].reduce((sum,[id,a,b])=>sum+(states[id]===2?b-a+1:0),0);
+  partPercent.textContent=P(done,total);detail.textContent=N(done)+' من '+N(total)+' آية';fill.style.width=(done/total*100)+'%';
+ }
+}
+function showParts(show){byId('show-surahs').setAttribute('aria-pressed',String(!show));byId('show-parts').setAttribute('aria-pressed',String(show));byId('surah-panel').hidden=show;byId('part-panel').hidden=!show;}
+byId('show-surahs').addEventListener('click',()=>showParts(false));byId('show-parts').addEventListener('click',()=>showParts(true));update();applyFilter();
+</script>
+</body>
+</html>
